@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Model Performance | DermaAI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .dashboard {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .dashboard-header h1 {
+            color: #12343b;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-header p {
+            color: #64748b;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #e1edf0;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.04);
+        }
+
+        .metric-card p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .metric-card h2 {
+            color: #087e8b;
+            font-size: 32px;
+            margin-top: 12px;
+        }
+
+        .dashboard-section {
+            background: white;
+            padding: 28px;
+            border-radius: 16px;
+            border: 1px solid #e1edf0;
+            margin-top: 25px;
+            overflow-x: auto;
+        }
+
+        .dashboard-section h2 {
+            color: #12343b;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: center;
+            border-bottom: 1px solid #e8eff2;
+            font-size: 14px;
+        }
+
+        th {
+            color: #087e8b;
+            background: #f2f8fa;
+        }
+
+        td {
+            color: #475569;
+        }
+
+        .training-row {
+            margin: 20px 0;
+        }
+
+        .training-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .training-track {
+            height: 12px;
+            background: #e5edf2;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .training-fill {
+            height: 100%;
+            background: #087e8b;
+            border-radius: 20px;
+        }
+
+        .limitation-note {
+            background: #fff8e8;
+            border: 1px solid #f3dfad;
+            color: #775b20;
+            padding: 22px;
+            border-radius: 14px;
+            margin-top: 25px;
+            line-height: 1.7;
+            font-size: 13px;
+        }
+
+        .dashboard-actions {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .dashboard-actions a {
+            text-decoration: none;
+        }
+
+        .dashboard-actions button {
+            width: auto;
+            padding: 13px 25px;
+        }
+
+        .dashboard-footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 40px;
+        }
+
+        @media(max-width: 600px) {
+            .dashboard-section {
+                padding: 18px;
+            }
+
+            .metric-card h2 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="result-navbar">
+        <div class="result-logo">DermaAI</div>
+        <div class="result-tag">Model Performance</div>
+    </nav>
+
+    <main class="dashboard">
+
+        <header class="dashboard-header">
+            <h1>Model Performance Dashboard</h1>
+            <p>
+                Evaluation results of the HAM10000 skin lesion
+                classification CNN model.
+            </p>
+        </header>
+
+        <!-- Overall Metrics -->
+        <section class="metrics-grid">
+
+            <div class="metric-card">
+                <p>Test Accuracy</p>
+                <h2>55.54%</h2>
+            </div>
+
+            <div class="metric-card">
+                <p>Macro F1-Score</p>
+                <h2>0.3298</h2>
+            </div>
+
+            <div class="metric-card">
+                <p>Weighted F1-Score</p>
+                <h2>0.6042</h2>
+            </div>
+
+            <div class="metric-card">
+                <p>Test Images</p>
+                <h2>1,480</h2>
+            </div>
+
+        </section>
+
+        <!-- Class-wise Performance -->
+        <section class="dashboard-section">
+
+            <h2>Class-wise Evaluation</h2>
+
+            <p class="section-subtitle">
+                Independent test-set classification report.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Precision</th>
+                        <th>Recall</th>
+                        <th>F1-Score</th>
+                        <th>Support</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>AKIEC</td>
+                        <td>0.1628</td>
+                        <td>0.2258</td>
+                        <td>0.1892</td>
+                        <td>62</td>
+                    </tr>
+
+                    <tr>
+                        <td>BCC</td>
+                        <td>0.2609</td>
+                        <td>0.5070</td>
+                        <td>0.3445</td>
+                        <td>71</td>
+                    </tr>
+
+                    <tr>
+                        <td>BKL</td>
+                        <td>0.2706</td>
+                        <td>0.3598</td>
+                        <td>0.3089</td>
+                        <td>164</td>
+                    </tr>
+
+                    <tr>
+                        <td>DF</td>
+                        <td>0.0000</td>
+                        <td>0.0000</td>
+                        <td>0.0000</td>
+                        <td>19</td>
+                    </tr>
+
+                    <tr>
+                        <td>MEL</td>
+                        <td>0.1981</td>
+                        <td>0.4737</td>
+                        <td>0.2794</td>
+                        <td>133</td>
+                    </tr>
+
+                    <tr>
+                        <td>NV</td>
+                        <td>0.9316</td>
+                        <td>0.6299</td>
+                        <td>0.7516</td>
+                        <td>1016</td>
+                    </tr>
+
+                    <tr>
+                        <td>VASC</td>
+                        <td>0.3226</td>
+                        <td>0.6667</td>
+                        <td>0.4348</td>
+                        <td>15</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </section>
+
+        <!-- Training Performance -->
+        <section class="dashboard-section">
+
+            <h2>Training Performance</h2>
+
+            <p class="section-subtitle">
+                Best validation performance was achieved at epoch 6.
+            </p>
+
+            <div class="training-row">
+                <div class="training-info">
+                    <strong>Best Validation Accuracy</strong>
+                    <span>54.79%</span>
+                </div>
+
+                <div class="training-track">
+                    <div class="training-fill" style="width:54.79%;"></div>
+                </div>
+            </div>
+
+            <div class="training-row">
+                <div class="training-info">
+                    <strong>Best Validation Loss</strong>
+                    <span>1.0107</span>
+                </div>
+            </div>
+
+            <div class="training-row">
+                <div class="training-info">
+                    <strong>Best Checkpoint Epoch</strong>
+                    <span>6</span>
+                </div>
+            </div>
+
+            <div class="training-row">
+                <div class="training-info">
+                    <strong>Total Training Epochs</strong>
+                    <span>9</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Model Limitations -->
+        <section class="limitation-note">
+
+            <strong>Research Limitations</strong>
+
+            <p>
+                This baseline CNN demonstrates limited classification
+                performance. The HAM10000 dataset is imbalanced, with
+                NV representing the majority of test samples.
+                The DF category has zero recall in this evaluation.
+                Overall accuracy alone does not represent performance
+                across all categories.
+            </p>
+
+            <p style="margin-top:10px;">
+                This project is an academic research prototype,
+                not a clinically validated medical system.
+                It must not be used for diagnosis or treatment decisions.
+            </p>
+
+        </section>
+
+        <div class="dashboard-actions">
+            <a href="/">
+                <button type="button">Back to Home</button>
+            </a>
+        </div>
+
+        <footer class="dashboard-footer">
+            © 2026 DermaAI | Academic Machine Learning Project
+        </footer>
+
+    </main>
+
+</body>
+</html>

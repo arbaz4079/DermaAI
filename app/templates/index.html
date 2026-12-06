@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DermaAI | Skin Cancer Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">DermaAI</div>
+        <div class="nav-label">AI Research Prototype</div>
+    </nav>
+
+    <main class="container">
+
+        <!-- Hero Section -->
+        <header class="header">
+            <h1>Skin Cancer Prediction</h1>
+            <p>
+                Intelligent skin lesion image analysis
+                powered by Convolutional Neural Networks.
+            </p>
+        </header>
+
+        <section style="text-align:center; margin-bottom:35px;">
+            <h2>Welcome to DermaAI</h2>
+            <p style="color:#64748b; margin-top:8px;">
+                Upload a skin lesion image to explore the
+                experimental model's predictions.
+            </p>
+        </section>
+
+        <!-- Error Message -->
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <!-- Image Upload -->
+        <section>
+            <form action="/predict"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <div class="upload-box">
+
+                    <h2>Upload Skin Image</h2>
+
+                    <p>
+                        Select a JPG, JPEG or PNG image
+                        (maximum 5 MB).
+                    </p>
+
+                    <input
+                        type="file"
+                        id="image"
+                        name="image"
+                        accept="image/jpeg,image/png"
+                        required
+                    >
+
+                    <!-- Image Preview -->
+                    <div id="previewContainer"
+                         style="display:none; margin-top:20px;">
+
+                        <h3>Image Preview</h3>
+
+                        <img
+                            id="imagePreview"
+                            src=""
+                            alt="Selected skin image preview"
+                            style="max-width:100%;
+                                   max-height:300px;
+                                   margin-top:15px;
+                                   border-radius:12px;"
+                        >
+                    </div>
+
+                </div>
+
+                <button type="submit">
+                    Analyze Image
+                </button>
+
+            </form>
+        </section>
+
+        <!-- Disclaimer -->
+        <section class="disclaimer">
+            <strong>Research Disclaimer:</strong>
+            DermaAI is an academic research prototype.
+            Model outputs are experimental and are not medical
+            diagnoses or clinical probabilities. Do not use
+            them to make medical decisions. Consult a qualified
+            healthcare professional for medical concerns.
+        </section>
+
+        <!-- About Project -->
+        <section style="margin-top:45px;">
+
+            <h2 style="color:#087e8b; margin-bottom:18px;">
+                About This Project
+            </h2>
+
+            <p style="color:#64748b; line-height:1.8;">
+                DermaAI is an academic machine learning project
+                that explores skin lesion image classification
+                using a Convolutional Neural Network trained on
+                the HAM10000 dataset.
+            </p>
+
+            <!-- Project Statistics -->
+            <div style="
+                display:grid;
+                grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+                gap:15px;
+                margin-top:25px;
+            ">
+
+                <div style="background:#f2f8fa;padding:20px;border-radius:12px;">
+                    <h3 style="color:#087e8b;">10,008</h3>
+                    <p>Dataset Images</p>
+                </div>
+
+                <div style="background:#f2f8fa;padding:20px;border-radius:12px;">
+                    <h3 style="color:#087e8b;">7</h3>
+                    <p>Classification Categories</p>
+                </div>
+
+                <div style="background:#f2f8fa;padding:20px;border-radius:12px;">
+                    <h3 style="color:#087e8b;">CNN</h3>
+                    <p>Model Architecture</p>
+                </div>
+
+                <div style="background:#f2f8fa;padding:20px;border-radius:12px;">
+                    <h3 style="color:#087e8b;">55.54%</h3>
+                    <p>Independent Test Accuracy</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Dataset Categories -->
+        <section style="margin-top:40px;">
+
+            <h2 style="color:#087e8b; margin-bottom:15px;">
+                HAM10000 Dataset Categories
+            </h2>
+
+            <p style="color:#64748b; margin-bottom:15px;">
+                The model classifies images into seven
+                dataset categories:
+            </p>
+
+            <ul style="
+                margin-left:22px;
+                color:#64748b;
+                line-height:2.1;
+            ">
+                <li>AKIEC — Actinic keratoses and intraepithelial carcinoma</li>
+                <li>BCC — Basal cell carcinoma</li>
+                <li>BKL — Benign keratosis-like lesions</li>
+                <li>DF — Dermatofibroma</li>
+                <li>MEL — Melanoma</li>
+                <li>NV — Melanocytic nevi</li>
+                <li>VASC — Vascular lesions</li>
+            </ul>
+
+        </section>
+
+        <!-- Model Information -->
+        <section style="
+            margin-top:40px;
+            padding:22px;
+            background:#f2f8fa;
+            border-radius:12px;
+        ">
+
+            <h2 style="color:#087e8b; margin-bottom:12px;">
+                Model Information
+            </h2>
+
+            <p style="color:#64748b; line-height:2;">
+                <strong>Model:</strong> Custom Convolutional Neural Network<br>
+                <strong>Framework:</strong> PyTorch<br>
+                <strong>Input Image Size:</strong> 224 × 224 pixels<br>
+                <strong>Training Device:</strong> CPU<br>
+                <strong>Dataset:</strong> HAM10000<br>
+                <strong>Number of Classes:</strong> 7<br>
+                <strong>Test Accuracy:</strong> 55.54%
+            </p>
+
+            <p style="color:#775b19; margin-top:15px; font-size:13px;">
+                The current baseline has limitations, including
+                imbalanced class performance. It is not suitable
+                for clinical diagnosis or treatment decisions.
+            </p>
+
+        </section>
+
+        <!-- Footer -->
+        <footer style="
+            text-align:center;
+            margin-top:45px;
+            padding-top:20px;
+            border-top:1px solid #e2ebef;
+            color:#64748b;
+            font-size:13px;
+        ">
+            <p>DermaAI — Skin Cancer Prediction Research Project</p>
+            <p>Academic Machine Learning Prototype | 2026</p>
+        </footer>
+
+    </main>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

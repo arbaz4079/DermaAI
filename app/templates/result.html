@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis Results | DermaAI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .result-navbar {
+            background: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        .result-logo {
+            color: #087e8b;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .result-tag {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .result-container {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .result-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .result-heading h1 {
+            color: #12343b;
+            margin-bottom: 10px;
+        }
+
+        .result-heading p {
+            color: #64748b;
+        }
+
+        .prediction-card {
+            background: white;
+            border: 1px solid #e1edf0;
+            border-radius: 18px;
+            padding: 35px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.04);
+        }
+
+        .prediction-label {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .prediction-class {
+            color: #087e8b;
+            font-size: 38px;
+            margin: 15px 0;
+            letter-spacing: 1px;
+        }
+
+        .score-value {
+            font-size: 30px;
+            font-weight: 700;
+            color: #12343b;
+        }
+
+        .score-note {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            margin-top: 25px;
+            border: 1px solid #e1edf0;
+        }
+
+        .section-card h2 {
+            color: #12343b;
+            margin-bottom: 8px;
+        }
+
+        .section-description {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .score-row {
+            margin-top: 20px;
+        }
+
+        .score-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .score-track {
+            background: #e5edf2;
+            height: 11px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .score-fill {
+            background: #087e8b;
+            height: 100%;
+            border-radius: 20px;
+        }
+
+        .medical-note {
+            background: #fff8e8;
+            border: 1px solid #f3dfad;
+            padding: 22px;
+            border-radius: 14px;
+            margin-top: 25px;
+            color: #775b20;
+            line-height: 1.7;
+            font-size: 13px;
+        }
+
+        .result-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .result-actions a {
+            text-decoration: none;
+        }
+
+        .result-actions button {
+            width: auto;
+            padding: 13px 24px;
+            margin: 0;
+        }
+
+        .secondary-button {
+            background: white !important;
+            color: #087e8b !important;
+            border: 1px solid #087e8b !important;
+        }
+
+        .result-footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 12px;
+            margin: 40px 0 20px;
+        }
+
+        @media(max-width:600px) {
+            .prediction-card,
+            .section-card {
+                padding: 22px;
+            }
+
+            .prediction-class {
+                font-size: 30px;
+            }
+
+            .result-navbar {
+                padding: 16px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="result-navbar">
+        <div class="result-logo">DermaAI</div>
+        <div class="result-tag">AI Research Prototype</div>
+    </nav>
+
+    <main class="result-container">
+
+        <!-- Page Heading -->
+        <header class="result-heading">
+            <h1>Analysis Results</h1>
+            <p>Your uploaded image has been processed by the CNN model.</p>
+        </header>
+
+        <!-- Prediction Card -->
+        <section class="prediction-card">
+
+            <p class="prediction-label">
+                Predicted HAM10000 Dataset Category
+            </p>
+
+            <h1 class="prediction-class">
+                {{ result.predicted_class | upper }}
+            </h1>
+
+            <p class="prediction-label">Model Score</p>
+
+            <div class="score-value">
+                {{ "%.2f"|format(result.model_score|float) }}%
+            </div>
+
+            <p class="score-note">
+                Model-generated score, not a clinical probability
+            </p>
+
+        </section>
+
+        <!-- Category Scores -->
+        <section class="section-card">
+
+            <h2>Category-wise Model Scores</h2>
+
+            <p class="section-description">
+                Distribution of model scores across the seven dataset categories.
+            </p>
+
+            {% for class_name, score in result.all_scores.items() %}
+
+                <div class="score-row">
+
+                    <div class="score-info">
+                        <strong>{{ class_name | upper }}</strong>
+                        <span>{{ "%.2f"|format(score|float) }}%</span>
+                    </div>
+
+                    <div class="score-track">
+                        <div class="score-fill"
+                             style="width: {{ score }}%;">
+                        </div>
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+        <!-- Medical Disclaimer -->
+        <section class="medical-note">
+
+            <strong>Important Medical Disclaimer</strong>
+
+            <p>
+                DermaAI is an experimental academic research prototype
+                developed for skin lesion image classification using
+                the HAM10000 dataset. Its predictions are not medical
+                diagnoses or clinically validated probabilities.
+                Do not use this application for medical decisions.
+                Please consult a qualified healthcare professional
+                for medical concerns.
+            </p>
+
+        </section>
+
+        <!-- Action Buttons -->
+        <div class="result-actions">
+
+            <a href="/">
+                <button type="button">
+                    Analyze Another Image
+                </button>
+            </a>
+
+            <a href="/">
+                <button type="button" class="secondary-button">
+                    Back to Home
+                </button>
+            </a>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="result-footer">
+            © 2026 DermaAI | Academic Machine Learning Project
+        </footer>
+
+    </main>
+
+</body>
+</html>

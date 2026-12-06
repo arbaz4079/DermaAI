@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Dataset
+data/
+hf_upload/
+*.zip
+
+# User uploads
+uploads/
+
+# Development files
+.vscode/
+.pytest_cache/
+.DS_Store
+
+dataset/
+
+# Local dataset management scripts
+check_hf_files.py
+upload_to_huggingface.py
+upload_to_ huggingface.py
+
+# Old duplicate files
+"preprocessing data_loader.py"
+"training evaluate.py"
+
+# Old duplicate files
+preprocessing data_loader.py
+training evaluate.py
